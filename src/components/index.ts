@@ -1,1 +1,1 @@
-export { CommentSection } from './CommentSection/CommentSection';
+export { CommentSection } from './CommentSection/CommentSection'

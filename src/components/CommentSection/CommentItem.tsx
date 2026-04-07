@@ -1,19 +1,23 @@
-import React, { useCallback } from 'react';
-import type { CommentItem as CommentItemType } from '../../store/slices/commentSlice';
-import { deleteComment } from '../../store/slices/commentSlice';
-import { useAppDispatch } from '../../store/hooks';
-import styles from './CommentSection.module.css';
+import React, { useCallback } from 'react'
+import type { CommentItem as CommentItemType } from '../../store/slices/commentSlice'
+import {
+  CURRENT_USER_USERNAME,
+  deleteComment,
+} from '../../store/slices/commentSlice'
+import { useAppDispatch } from '../../store/hooks'
+import styles from './CommentSection.module.css'
 
 export interface CommentItemProps {
-  item: CommentItemType;
+  item: CommentItemType
 }
 
 export function CommentItem({ item }: CommentItemProps) {
-  const dispatch = useAppDispatch();
+  const dispatch = useAppDispatch()
+  const isOwn = item.user.username === CURRENT_USER_USERNAME
 
   const onDelete = useCallback(() => {
-    dispatch(deleteComment(item.id));
-  }, [dispatch, item.id]);
+    dispatch(deleteComment(item.id))
+  }, [dispatch, item.id])
 
   return (
     <li className={styles.item}>
@@ -30,11 +34,13 @@ export function CommentItem({ item }: CommentItemProps) {
         <div className={styles.meta}>
           <span>{item.ctime}</span>
           <span>点赞数:{item.likeCount}</span>
-          <button type="button" className={styles.metaBtn} onClick={onDelete}>
-            删除
-          </button>
+          {isOwn ? (
+            <button type="button" className={styles.metaBtn} onClick={onDelete}>
+              删除
+            </button>
+          ) : null}
         </div>
       </div>
     </li>
-  );
+  )
 }

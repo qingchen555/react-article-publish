@@ -1,15 +1,15 @@
-import React from 'react';
-import type { CommentSort } from '../../store/slices/commentSlice';
-import { setCommentSort } from '../../store/slices/commentSlice';
-import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import styles from './CommentSection.module.css';
+import React from 'react'
+import type { CommentSort } from '../../store/slices/commentSlice'
+import { setCommentSort } from '../../store/slices/commentSlice'
+import { useAppDispatch, useAppSelector } from '../../store/hooks'
+import styles from './CommentSection.module.css'
 
 export function CommentHeader() {
-  const dispatch = useAppDispatch();
-  const total = useAppSelector((s) => s.comment.comments.length);
-  const sortBy = useAppSelector((s) => s.comment.sortBy);
+  const dispatch = useAppDispatch()
+  const total = useAppSelector((s) => s.comment.comments.length)
+  const sortBy = useAppSelector((s) => s.comment.sortBy)
 
-  const onSort = (next: CommentSort) => () => dispatch(setCommentSort(next));
+  const onSort = (next: CommentSort) => () => dispatch(setCommentSort(next))
 
   return (
     <div className={styles.header}>
@@ -35,5 +35,5 @@ export function CommentHeader() {
         </button>
       </div>
     </div>
-  );
+  )
 }

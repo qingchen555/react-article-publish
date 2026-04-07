@@ -7,14 +7,14 @@ import { CommentItem } from './CommentItem'
 import styles from './CommentSection.module.css'
 
 export function CommentSection() {
-  const sorted = useAppSelector(selectSortedComments)
+  const sortedComments = useAppSelector(selectSortedComments)
 
   return (
     <section className={styles.wrap}>
       <CommentHeader />
       <CommentInput />
       <ul className={styles.list}>
-        {sorted.map((c) => (
+        {sortedComments.map((c) => (
           <CommentItem key={c.id} item={c} />
         ))}
       </ul>
